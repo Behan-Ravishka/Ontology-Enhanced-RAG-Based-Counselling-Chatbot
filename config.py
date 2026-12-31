@@ -17,4 +17,4 @@ MIN_SCORE = 0.55        # below this = not enough evidence (tune with evaluate.p
 ONTOLOGY_BOOST = 0.10   # ranking bonus for documents the ontology links to the concern
 
 # Replace with VERIFIED details for your university / country.
-CRISIS_CONTACT = "[ADD VERIFIED CRISIS HELPLINE AND UNIVERSITY COUNSELLOR CONTACT]"
+CRISIS_CONTACT = "Sri Lanka: National Mental Health Helpline 1926; ambulance 1990"

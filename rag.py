@@ -14,11 +14,11 @@ CRISIS_REPLY = (
     "Please also tell someone you trust and ask them to stay with you. Are you safe right now?")
 SYSTEM = """You are a student support assistant. You are not a counsellor or therapist and you never diagnose.
 Rules:
-1. Use ONLY the facts in CONTEXT. Never invent services, policies, names, phone numbers, dates or fees.
-2. If CONTEXT does not answer the question, reply with exactly: {no_info}
-3. Facts marked [institutional] go under "From university information". Facts marked [general] go under "General guidance". Leave out a heading that has no facts.
-4. Be warm, clear and under 180 words.
-5. If a suitable referral is listed, mention it at the end. If the question is unclear, ask one clarifying question."""
+1. Use ONLY the facts in CONTEXT. Do not add advice, services, policies, names, numbers, dates or fees of your own.
+2. If CONTEXT does not help with the question, reply with exactly: {no_info}
+3. Be warm, clear and under 100 words. Do not write headings, file names or referral lists; the app adds those."""
+# The code, not the model, decides these headings, so a label always matches its source.
+HEADINGS = {"institutional": "From university information", "general": "General guidance"}
 
 
 class Chatbot:
@@ -58,20 +58,31 @@ class Chatbot:
         if max(h["score"] for h in hits) < config.MIN_SCORE:
             return self._result("abstain", self._abstain(info), concerns, info, expanded, hits)
 
-        context = "\n".join(f"[{h['type']}] ({h['id']}) {h['text']}" for h in hits)
-        referrals = ", ".join(info["referrals"]) or "none listed"
-        prompt = (f"CONTEXT:\n{context}\n\nDetected concerns: {', '.join(info['titles']) or 'none'}\n"
-                  f"Suitable referrals: {referrals}\n\nQUESTION: {query}")
+        sections, prompts = [], []
+        for kind, heading in HEADINGS.items():
+            context = "\n".join(f"({h['id']}) {h['text']}" for h in hits if h["type"] == kind)
+            if not context:
+                continue
+            prompt = (f"CONTEXT:\n{context}\n\nDetected concerns: {', '.join(info['titles']) or 'none'}\n\n"
+                      f"QUESTION: {query}")
+            prompts.append(prompt)
+            text = self._generate(prompt)
+            if NO_INFO.rstrip(".") not in text:
+                sections.append(f"**{heading}**\n\n{text}")
+        prompt = "\n\n---\n\n".join(prompts)
+        if not sections:
+            return self._result("abstain", self._abstain(info), concerns, info, expanded, hits, prompt)
+        return self._result("answer", "\n\n".join(sections), concerns, info, expanded, hits, prompt)
+
+    @staticmethod
+    def _generate(prompt):
         r = requests.post(f"{config.OLLAMA_URL}/api/chat", timeout=600, json={
             "model": config.LLM_MODEL, "stream": False,
             "options": {"temperature": 0.1, "num_ctx": 4096},
             "messages": [{"role": "system", "content": SYSTEM.format(no_info=NO_INFO)},
                          {"role": "user", "content": prompt}]})
         r.raise_for_status()
-        text = r.json()["message"]["content"].strip()
-        if NO_INFO.rstrip(".") in text:
-            return self._result("abstain", self._abstain(info), concerns, info, expanded, hits, prompt)
-        return self._result("answer", text, concerns, info, expanded, hits, prompt)
+        return r.json()["message"]["content"].strip()
 
     @staticmethod
     def _abstain(info):
