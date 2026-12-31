@@ -1,0 +1,3 @@
+type: general
+# Study planning and time management
+List every module, assignment and deadline for the semester in one calendar. Break each large task into small steps that take under one hour. Plan the week in advance and put the hardest work at the time of day when you concentrate best. Study in focused blocks of about 25 minutes followed by a 5 minute break. To reduce procrastination, decide the very first small action and do only that. Test yourself from memory instead of only rereading notes. Review the plan each week and adjust it. If you are falling behind, speak to your lecturer or academic advisor early.
