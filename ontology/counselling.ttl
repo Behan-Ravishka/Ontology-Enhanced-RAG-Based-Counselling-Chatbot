@@ -49,7 +49,9 @@
 :AdjustGuide a :GuidanceDocument ; :title "University adjustment guide" ; :description "Homesickness and settling in" ; :fileName "adjustment.md" ; :source "Project sample" ; :applicableConcern :Adjustment .
 :WellbeingGuide a :GuidanceDocument ; :title "Wellbeing guide" ; :description "Stress, sleep and low mood" ; :fileName "wellbeing.md" ; :source "Project sample" ; :applicableConcern :LowMood .
 :MoneyGuide a :GuidanceDocument ; :title "Money concerns guide" ; :description "Budgeting and financial aid" ; :fileName "financial.md" ; :source "Project sample" ; :applicableConcern :MoneyWorry .
-:ServicesGuide a :GuidanceDocument ; :title "Support services" ; :description "What university services do" ; :fileName "support_services.md" ; :source "Project sample, to be replaced" ; :applicableConcern :SupportInfo .
+:ServicesGuide a :GuidanceDocument ; :title "KDU support contacts" ; :description "Published KDU contact points" ; :fileName "support_services.md" ; :source "https://kdu.ac.lk/wellfare-wellbeing/" ; :applicableConcern :SupportInfo .
+
+:ServicesGeneral a :GuidanceDocument ; :title "Support service roles" ; :description "What support services usually do" ; :fileName "services_general.md" ; :source "Project sample" ; :applicableConcern :SupportInfo .
 
 # Concerns
 :StudyDifficulty a :AcademicConcern ; :title "study difficulty" ; :supportedBy :StudyGuide ; :relatedTo :TimeManagement ;
@@ -64,7 +66,7 @@
   :keyword "stress", "stressed", "anxious", "anxiety", "sleep", "sad", "overwhelmed", "tired", "depressed" .
 :MoneyWorry a :FinancialConcern ; :title "financial concern" ; :supportedBy :MoneyGuide ; :relatedTo :LowMood ;
   :keyword "money", "financial", "fees", "scholarship", "bursary", "afford", "rent" .
-:SupportInfo a :StudentConcern ; :title "support service information" ; :supportedBy :ServicesGuide ;
+:SupportInfo a :StudentConcern ; :title "support service information" ; :supportedBy :ServicesGuide, :ServicesGeneral ;
   :recommendsResource :CounsellingService, :AcademicAdvising ;
   :keyword "counselling", "counseling", "counsellor", "counselor", "advisor", "adviser", "advising", "support services" .
 :SelfHarmRisk a :CrisisConcern ; :title "possible risk to safety" ;
